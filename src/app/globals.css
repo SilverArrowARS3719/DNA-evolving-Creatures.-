@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-mono);
+  --color-ink: #05070d;
+  --color-panel: #0b1020;
+  --color-line: #1c2540;
+  --color-helix: #3cf2c6;
+  --color-splice: #ff4fa3;
+  --color-amber: #ffc861;
+  --color-mute: #8a93ad;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #05070d;
+  color: #e9ecf5;
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(20, 28, 52, 0.72), rgba(10, 14, 28, 0.78));
+  border: 1px solid rgba(120, 150, 255, 0.12);
+  backdrop-filter: blur(14px);
+}
+
+.lab-grid {
+  background-image:
+    linear-gradient(rgba(60, 242, 198, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(60, 242, 198, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* the "pedals": gene sliders */
+input[type="range"].gene {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--fill, #3cf2c6) var(--pct, 50%), #1c2540 var(--pct, 50%));
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].gene::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f4f7ff;
+  border: 3px solid var(--fill, #3cf2c6);
+  box-shadow: 0 0 12px var(--fill, #3cf2c6);
+}
+input[type="range"].gene::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f4f7ff;
+  border: 3px solid var(--fill, #3cf2c6);
+}
+input[type="range"].gene:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid white;
+}
+
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #243055; border-radius: 6px; }
+
+@keyframes dna-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.dna-scroll { animation: dna-scroll 40s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dna-scroll { animation: none; }
 }

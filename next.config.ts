@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
+// Fully client-side app (3D + IndexedDB), so no Cache Components / prerender of the canvases.
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
